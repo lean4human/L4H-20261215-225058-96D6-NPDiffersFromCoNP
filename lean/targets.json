@@ -9,5 +9,35 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-225058-96D6-NPDiffersFromCoNP",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "7eb19c50f699e9894802275d7c337952dd89d515402c2f90dfa6eee43a418c92",
+      "source": {
+        "revision": "af58bca891da874f364e3836f790732a3a4d2d85",
+        "path": "README.md",
+        "sha256": "872560203040853b5f7fd79c28bfa15dc757417fa1807f39a081e9a2ab4b62bc",
+        "authors": [
+          "Robert A. Reckhow",
+          "Sanjeev Arora",
+          "Boaz Barak"
+        ],
+        "locator": "Reckhow, thesis, §2.5, printed pp. 28–29 (PDF pp. 48–49). Arora and Barak, January 2007 web draft, §2.6.1, paragraph after Example 2.23, printed p. 57 (PDF p. 73).",
+        "prior_credit": "Reckhow documents the closure question and expresses skepticism about closure. Arora and Barak record the conjectured inequality as a prevailing view. The first proposer and proposal year remain unverified. Cook and Reckhow established the proof-system equivalence. The direction follows the fixed Formal Conjectures statement. The deterministic machine and verifier definitions come from Lean4Human’s admitted P versus NP target."
+      },
+      "reading": {
+        "en": {
+          "statement": "Prove or refute the conjecture $\\mathsf{NP}\\ne\\mathsf{coNP}$.",
+          "title": "The NP versus coNP Conjecture",
+          "value": "The conjecture asks whether some problem with short, efficiently checkable certificates for yes instances lacks such certificates for no instances. The same target can verify a separation proof or a proof of equality."
+        },
+        "zh": {
+          "statement": "证明或否证猜想 $\\mathsf{NP}\\ne\\mathsf{coNP}$。",
+          "title": "NP 与 coNP 不相等猜想",
+          "value": "这个猜想询问，是否存在一个判定问题，其肯定实例有短且可高效核验的证书，而否定实例没有这类证书。同一目标可以核验两类分离的证明，也可以核验两类相等的证明。"
+        }
+      }
+    }
+  }
 }
