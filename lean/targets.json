@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "7eb19c50f699e9894802275d7c337952dd89d515402c2f90dfa6eee43a418c92",
       "source": {
-        "revision": "af58bca891da874f364e3836f790732a3a4d2d85",
+        "revision": "8e77623e3c4da92dd17ad597bd2a55932e59d17f",
         "path": "README.md",
-        "sha256": "872560203040853b5f7fd79c28bfa15dc757417fa1807f39a081e9a2ab4b62bc",
+        "sha256": "a79b3dbb1eb4e93dcb5e76e782fdd6d86d3f27f6361969e6e87c5b9cf006a5a5",
         "authors": [
           "Robert A. Reckhow",
           "Sanjeev Arora",
