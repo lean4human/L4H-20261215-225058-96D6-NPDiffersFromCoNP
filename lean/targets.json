@@ -12,20 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "7eb19c50f699e9894802275d7c337952dd89d515402c2f90dfa6eee43a418c92",
-      "source": {
-        "revision": "8e77623e3c4da92dd17ad597bd2a55932e59d17f",
-        "path": "README.md",
-        "sha256": "a79b3dbb1eb4e93dcb5e76e782fdd6d86d3f27f6361969e6e87c5b9cf006a5a5",
-        "authors": [
-          "Robert A. Reckhow",
-          "Sanjeev Arora",
-          "Boaz Barak"
-        ],
-        "locator": "Reckhow, thesis, §2.5, printed pp. 28–29 (PDF pp. 48–49). Arora and Barak, January 2007 web draft, §2.6.1, paragraph after Example 2.23, printed p. 57 (PDF p. 73).",
-        "prior_credit": "Reckhow documents the closure question and expresses skepticism about closure. Arora and Barak record the conjectured inequality as a prevailing view. The first proposer and proposal year remain unverified. Cook and Reckhow established the proof-system equivalence. The direction follows the fixed Formal Conjectures statement. The deterministic machine and verifier definitions come from Lean4Human’s admitted P versus NP target."
-      },
       "reading": {
         "en": {
           "statement": "Prove or refute the conjecture $\\mathsf{NP}\\ne\\mathsf{coNP}$.",
@@ -37,7 +23,45 @@
           "title": "NP 与 coNP 不相等猜想",
           "value": "这个猜想询问，是否存在一个判定问题，其肯定实例有短且可高效核验的证书，而否定实例没有这类证书。同一目标可以核验两类分离的证明，也可以核验两类相等的证明。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "空串在二进制全集内。任意正证书指数下它只允许空证书。指数为零时界为一。空输入与空证书的标记编码恰为单分隔符。标准认证可用有限表处理长度零和一，长度至少二时以更大指数容纳原多项式。",
+        "correspondence": {
+          "conclusion": "目标方向是 NP 与 coNP 不相等。若核验目标的否定，在经典逻辑下得到类相等，从而得到 NP 对补运算封闭。",
+          "correspondence": "令 C(L) 为语言的补。若 NP=coNP，则每个 L∈NP 都有 C(L)∈NP。若 NP 对 C 封闭，L∈NP 即 L∈coNP，且从 C(L)∈NP 推回 C(C(L))=L∈NP。因此否定封闭性等价于冻结不等式。",
+          "definitions": "List Bool 表示全部有限二进制串。验证关系经唯一的分隔符编码交给确定性单带机判定。coNP 要求原语言的补具有 NP 验证器。",
+          "hypotheses": "正式目标无外部数学假设。类定义中分别存在固定的自然数证书界指数和固定机器时限指数。验证关系和转移函数对所有相应输入一致。",
+          "reviewer": "site-review-MBJzt9X1JoNHCLoz5X278si9-8J1ZKhVNSb6saZ_LA0",
+          "scope": "覆盖任意有限二进制输入上的整个复杂性类。已准入 DACD 题比较确定性多项式时间判定与 NP，冻结命题为 cookP = cookNP。P 的补封闭性使 DACD 肯定方向蕴含这里的类相等，两题的结论有不同的对象。",
+          "source_statement": "Reckhow 博士论文 §2.5、印刷第 28–29 页问 NP 是否对补运算封闭。Arora 与 Barak 2007 年 1 月固定稿 §2.6.1、印刷第 57 页紧接例 2.23 的段落明确记载对分离的预期。"
+        },
+        "dependencies": "复用准入提交 8f3302f093ea876f4b70b9218a816e3d0231733b 中四项机器及验证器定义。固定 Formal Conjectures 声明只校对命题方向。Mathlib Tape 支持单带机配置。",
+        "domains": "语言类型为 Set (List Bool)，类类型为 Set (Set (List Bool))，验证关系是二进制列表对的集合。Option Bool 只用于验证器的标记输入字母表。",
+        "evidence": {
+          "audit_sha256": "dc496df60c997d73515752545cf60d177767bafc99ed861c33be5686798746d0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "cf4a97ded770dea11f84713a2956c7e9f2fa1b34b3fe29cc7a57fb133272b3a7"
+        },
+        "nonvacuity": "取只含空串的语言与它的补。两者可用确定机检查首段长度与空证书，且给予空串相反的成员资格。空语言与全语言也都在两个类中。",
+        "preparer": "site-publication-8e77623e3c4da92dd17ad597bd2a55932e59d17f",
+        "reviewer": "site-review-MBJzt9X1JoNHCLoz5X278si9-8J1ZKhVNSb6saZ_LA0",
+        "source_sha256": "a79b3dbb1eb4e93dcb5e76e782fdd6d86d3f27f6361969e6e87c5b9cf006a5a5",
+        "target_digest": "7eb19c50f699e9894802275d7c337952dd89d515402c2f90dfa6eee43a418c92"
+      },
+      "source": {
+        "authors": [
+          "Robert A. Reckhow",
+          "Sanjeev Arora",
+          "Boaz Barak"
+        ],
+        "locator": "Reckhow, thesis, §2.5, printed pp. 28–29 (PDF pp. 48–49). Arora and Barak, January 2007 web draft, §2.6.1, paragraph after Example 2.23, printed p. 57 (PDF p. 73).",
+        "path": "README.md",
+        "prior_credit": "Reckhow documents the closure question and expresses skepticism about closure. Arora and Barak record the conjectured inequality as a prevailing view. The first proposer and proposal year remain unverified. Cook and Reckhow established the proof-system equivalence. The direction follows the fixed Formal Conjectures statement. The deterministic machine and verifier definitions come from Lean4Human’s admitted P versus NP target.",
+        "revision": "8e77623e3c4da92dd17ad597bd2a55932e59d17f",
+        "sha256": "a79b3dbb1eb4e93dcb5e76e782fdd6d86d3f27f6361969e6e87c5b9cf006a5a5"
+      },
+      "state": "ready",
+      "target_digest": "7eb19c50f699e9894802275d7c337952dd89d515402c2f90dfa6eee43a418c92"
     }
   }
 }
