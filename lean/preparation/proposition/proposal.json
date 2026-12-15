@@ -1,0 +1,143 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Prove or refute the conjecture $\\mathsf{NP}\\ne\\mathsf{coNP}$.",
+      "id": "separation-en",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  cookNP ≠ cookCoNP",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "证明或否证猜想 $\\mathsf{NP}\\ne\\mathsf{coNP}$。",
+      "id": "separation-zh",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  cookNP ≠ cookCoNP",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A language $L$ is a set of finite binary strings. Its complement $L^{c}$ is taken within $\\{0,1\\}^{*}$.",
+      "id": "binary-domain-en",
+      "lean_fragment": "def cookCoNP : Set (Set (List Bool)) :=\n  {L | Lᶜ ∈ cookNP}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "语言 $L$ 是有限二进制字符串的集合。补语言 $L^{c}$ 取自全集 $\\{0,1\\}^{*}$。",
+      "id": "binary-domain-zh",
+      "lean_fragment": "def cookCoNP : Set (Set (List Bool)) :=\n  {L | Lᶜ ∈ cookNP}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A language belongs to $\\mathsf{NP}$ if and only if there are a fixed exponent $d\\in\\mathbb{N}$ and a verification relation $R$ such that for every binary string $x$,\n$$\nx\\in L\\iff \\exists y\\,\\bigl(|y|\\le |x|^{d}\\land R(x,y)\\bigr).\n$$",
+      "id": "np-certificates-en",
+      "lean_fragment": "def cookNP : Set (Set (List Bool)) :=\n  {L | ∃ (R : Set (List Bool × List Bool)) (k : ℕ),\n    cookHasPolynomialTimeDecider (cookCheckingLanguage R) ∧\n      ∀ input : List Bool, input ∈ L ↔\n        ∃ certificate : List Bool, certificate.length ≤ input.length ^ k ∧\n          (input, certificate) ∈ R}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "语言属于 $\\mathsf{NP}$，当且仅当存在固定指数 $d\\in\\mathbb{N}$ 和验证关系 $R$，使得对每个二进制字符串 $x$，\n$$\nx\\in L\\iff \\exists y\\,\\bigl(|y|\\le |x|^{d}\\land R(x,y)\\bigr).\n$$",
+      "id": "np-certificates-zh",
+      "lean_fragment": "def cookNP : Set (Set (List Bool)) :=\n  {L | ∃ (R : Set (List Bool × List Bool)) (k : ℕ),\n    cookHasPolynomialTimeDecider (cookCheckingLanguage R) ∧\n      ∀ input : List Bool, input ∈ L ↔\n        ∃ certificate : List Bool, certificate.length ≤ input.length ^ k ∧\n          (input, certificate) ∈ R}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $y$ is a binary certificate. A deterministic Turing machine decides the language of encodings $x\\#y$ for which $R(x,y)$ holds. The symbol $\\#$ is a separate delimiter.",
+      "id": "checking-language-en",
+      "lean_fragment": "def cookHasPolynomialTimeDecider {α : Type} (L : Set (List α)) : Prop :=\n  ∃ (symbolCount stateCount : ℕ) (encode : α → Fin symbolCount)\n    (start accept reject : Fin stateCount),\n    Function.Injective encode ∧ start ≠ accept ∧ start ≠ reject ∧ accept ≠ reject ∧\n      ∃ (transition : Fin stateCount → Option (Fin symbolCount) →\n          Fin stateCount × Option (Fin symbolCount) × Turing.Dir)\n        (k : ℕ),\n        ∀ input : List α,\n          let initial : Fin stateCount × Turing.Tape (Option (Fin symbolCount)) :=\n            (start, Turing.Tape.mk₁ (input.map fun symbol => some (encode symbol)))\n          let final :=\n            Nat.rec\n              (motive := fun _ => Fin stateCount × Turing.Tape (Option (Fin symbolCount)))\n              initial (fun _ config => cookStep accept reject transition config)\n              (input.length ^ k + k)\n          (final.1 = accept ∨ final.1 = reject) ∧ (final.1 = accept ↔ input ∈ L)\n\n/-- The checking language contains exactly the marked encodings of pairs in the relation. -/\ndef cookCheckingLanguage (R : Set (List Bool × List Bool)) :\n    Set (List (Option Bool)) :=\n  {s | ∃ input certificate : List Bool,\n    s = input.map some ++ [none] ++ certificate.map some ∧ (input, certificate) ∈ R}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "其中 $y$ 是二进制证书。某台确定性图灵机能判定由所有满足 $R(x,y)$ 的编码 $x\\#y$ 组成的语言。符号 $\\#$ 是独立的分隔符。",
+      "id": "checking-language-zh",
+      "lean_fragment": "def cookHasPolynomialTimeDecider {α : Type} (L : Set (List α)) : Prop :=\n  ∃ (symbolCount stateCount : ℕ) (encode : α → Fin symbolCount)\n    (start accept reject : Fin stateCount),\n    Function.Injective encode ∧ start ≠ accept ∧ start ≠ reject ∧ accept ≠ reject ∧\n      ∃ (transition : Fin stateCount → Option (Fin symbolCount) →\n          Fin stateCount × Option (Fin symbolCount) × Turing.Dir)\n        (k : ℕ),\n        ∀ input : List α,\n          let initial : Fin stateCount × Turing.Tape (Option (Fin symbolCount)) :=\n            (start, Turing.Tape.mk₁ (input.map fun symbol => some (encode symbol)))\n          let final :=\n            Nat.rec\n              (motive := fun _ => Fin stateCount × Turing.Tape (Option (Fin symbolCount)))\n              initial (fun _ config => cookStep accept reject transition config)\n              (input.length ^ k + k)\n          (final.1 = accept ∨ final.1 = reject) ∧ (final.1 = accept ↔ input ∈ L)\n\n/-- The checking language contains exactly the marked encodings of pairs in the relation. -/\ndef cookCheckingLanguage (R : Set (List Bool × List Bool)) :\n    Set (List (Option Bool)) :=\n  {s | ∃ input certificate : List Bool,\n    s = input.map some ++ [none] ++ certificate.map some ∧ (input, certificate) ∈ R}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the frozen model the machine halts on every input of length $n$ within $n^{k}+k$ steps for some fixed $k\\in\\mathbb{N}$.",
+      "id": "deterministic-runtime-en",
+      "lean_fragment": "/-- One deterministic tape step. Accepting and rejecting configurations stay fixed. -/\ndef cookStep {symbolCount stateCount : ℕ} (accept reject : Fin stateCount)\n    (transition : Fin stateCount → Option (Fin symbolCount) →\n      Fin stateCount × Option (Fin symbolCount) × Turing.Dir)\n    (config : Fin stateCount × Turing.Tape (Option (Fin symbolCount))) :\n    Fin stateCount × Turing.Tape (Option (Fin symbolCount)) :=\n  if config.1 = accept ∨ config.1 = reject then\n    config\n  else\n    let (nextState, symbol, direction) := transition config.1 config.2.head\n    (nextState, Turing.Tape.move direction (Turing.Tape.write symbol config.2))\n\n/-- Cook's deterministic polynomial-time deciders with a single two-way tape. -/\ndef cookHasPolynomialTimeDecider {α : Type} (L : Set (List α)) : Prop :=\n  ∃ (symbolCount stateCount : ℕ) (encode : α → Fin symbolCount)\n    (start accept reject : Fin stateCount),\n    Function.Injective encode ∧ start ≠ accept ∧ start ≠ reject ∧ accept ≠ reject ∧\n      ∃ (transition : Fin stateCount → Option (Fin symbolCount) →\n          Fin stateCount × Option (Fin symbolCount) × Turing.Dir)\n        (k : ℕ),\n        ∀ input : List α,\n          let initial : Fin stateCount × Turing.Tape (Option (Fin symbolCount)) :=\n            (start, Turing.Tape.mk₁ (input.map fun symbol => some (encode symbol)))\n          let final :=\n            Nat.rec\n              (motive := fun _ => Fin stateCount × Turing.Tape (Option (Fin symbolCount)))\n              initial (fun _ config => cookStep accept reject transition config)\n              (input.length ^ k + k)\n          (final.1 = accept ∨ final.1 = reject) ∧ (final.1 = accept ↔ input ∈ L)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "在冻结模型中，对于某个固定的 $k\\in\\mathbb{N}$，该机器在每个长度为 $n$ 的输入上都于 $n^{k}+k$ 步内停机。",
+      "id": "deterministic-runtime-zh",
+      "lean_fragment": "/-- One deterministic tape step. Accepting and rejecting configurations stay fixed. -/\ndef cookStep {symbolCount stateCount : ℕ} (accept reject : Fin stateCount)\n    (transition : Fin stateCount → Option (Fin symbolCount) →\n      Fin stateCount × Option (Fin symbolCount) × Turing.Dir)\n    (config : Fin stateCount × Turing.Tape (Option (Fin symbolCount))) :\n    Fin stateCount × Turing.Tape (Option (Fin symbolCount)) :=\n  if config.1 = accept ∨ config.1 = reject then\n    config\n  else\n    let (nextState, symbol, direction) := transition config.1 config.2.head\n    (nextState, Turing.Tape.move direction (Turing.Tape.write symbol config.2))\n\n/-- Cook's deterministic polynomial-time deciders with a single two-way tape. -/\ndef cookHasPolynomialTimeDecider {α : Type} (L : Set (List α)) : Prop :=\n  ∃ (symbolCount stateCount : ℕ) (encode : α → Fin symbolCount)\n    (start accept reject : Fin stateCount),\n    Function.Injective encode ∧ start ≠ accept ∧ start ≠ reject ∧ accept ≠ reject ∧\n      ∃ (transition : Fin stateCount → Option (Fin symbolCount) →\n          Fin stateCount × Option (Fin symbolCount) × Turing.Dir)\n        (k : ℕ),\n        ∀ input : List α,\n          let initial : Fin stateCount × Turing.Tape (Option (Fin symbolCount)) :=\n            (start, Turing.Tape.mk₁ (input.map fun symbol => some (encode symbol)))\n          let final :=\n            Nat.rec\n              (motive := fun _ => Fin stateCount × Turing.Tape (Option (Fin symbolCount)))\n              initial (fun _ config => cookStep accept reject transition config)\n              (input.length ^ k + k)\n          (final.1 = accept ∨ final.1 = reject) ∧ (final.1 = accept ↔ input ∈ L)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The class $\\mathsf{coNP}$ consists of all binary languages $L$ such that $L^{c}\\in\\mathsf{NP}$.",
+      "id": "conp-membership-en",
+      "lean_fragment": "/-- Binary languages whose complements are in Cook's verifier class. -/\ndef cookCoNP : Set (Set (List Bool)) :=\n  {L | Lᶜ ∈ cookNP}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\mathsf{coNP}$ 由所有满足 $L^{c}\\in\\mathsf{NP}$ 的二进制语言 $L$ 组成。",
+      "id": "conp-membership-zh",
+      "lean_fragment": "/-- Binary languages whose complements are in Cook's verifier class. -/\ndef cookCoNP : Set (Set (List Bool)) :=\n  {L | Lᶜ ∈ cookNP}",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8e77623e3c4da92dd17ad597bd2a55932e59d17f",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement reuses the admitted Lean4Human machine and verifier definitions. It states the separation of the two classes of languages and supports verifying either a separation proof or a proof of equality.",
+      "credit": "Robert A. Reckhow recorded the closure question and argued that closure would be surprising. Sanjeev Arora and Boaz Barak documented the prevailing expectation of separation. Stephen A. Cook and Reckhow established the connection to polynomially bounded propositional proof systems. The first proposer and proposal year remain unverified.",
+      "motivation": "Can every decision problem whose yes answers have short, efficiently checkable certificates also have such certificates for its no answers? Propositional tautologies illustrate what is at stake.",
+      "statement": "Prove or refute the conjecture $\\mathsf{NP}\\ne\\mathsf{coNP}$.",
+      "title": "The NP versus coNP Conjecture"
+    },
+    "zh": {
+      "contribution": "形式化沿用 Lean4Human 已准入的机器和验证器定义，将问题表述为两个语言类是否分离，并支持核验类分离证明或类相等证明。",
+      "credit": "Reckhow 记录了补运算封闭性问题，并说明为何封闭性若成立会令人意外。Arora 和 Barak 记载了多数研究者对类分离的预期。Cook 和 Reckhow 建立了该问题与多项式有界命题证明系统的联系。最早提出者和提出年份仍待核实。",
+      "motivation": "如果一个判定问题的肯定答案有短且可高效核验的证书，它的否定答案也一定有这类证书吗？命题逻辑重言式说明了这个问题为何重要。",
+      "statement": "证明或否证猜想 $\\mathsf{NP}\\ne\\mathsf{coNP}$。",
+      "title": "NP 与 coNP 不相等猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-225058-96D6-NPDiffersFromCoNP",
+  "review_scope": {
+    "boundary_cases": "空串在二进制全集内。任意正证书指数下它只允许空证书。指数为零时界为一。空输入与空证书的标记编码恰为单分隔符。标准认证可用有限表处理长度零和一，长度至少二时以更大指数容纳原多项式。",
+    "correspondence": {
+      "conclusion": "目标方向是 NP 与 coNP 不相等。若核验目标的否定，在经典逻辑下得到类相等，从而得到 NP 对补运算封闭。",
+      "correspondence": "令 C(L) 为语言的补。若 NP=coNP，则每个 L∈NP 都有 C(L)∈NP。若 NP 对 C 封闭，L∈NP 即 L∈coNP，且从 C(L)∈NP 推回 C(C(L))=L∈NP。因此否定封闭性等价于冻结不等式。",
+      "definitions": "List Bool 表示全部有限二进制串。验证关系经唯一的分隔符编码交给确定性单带机判定。coNP 要求原语言的补具有 NP 验证器。",
+      "hypotheses": "正式目标无外部数学假设。类定义中分别存在固定的自然数证书界指数和固定机器时限指数。验证关系和转移函数对所有相应输入一致。",
+      "reviewer": "site-review-MBJzt9X1JoNHCLoz5X278si9-8J1ZKhVNSb6saZ_LA0",
+      "scope": "覆盖任意有限二进制输入上的整个复杂性类。已准入 DACD 题比较确定性多项式时间判定与 NP，冻结命题为 cookP = cookNP。P 的补封闭性使 DACD 肯定方向蕴含这里的类相等，两题的结论有不同的对象。",
+      "source_statement": "Reckhow 博士论文 §2.5、印刷第 28–29 页问 NP 是否对补运算封闭。Arora 与 Barak 2007 年 1 月固定稿 §2.6.1、印刷第 57 页紧接例 2.23 的段落明确记载对分离的预期。"
+    },
+    "dependencies": "复用准入提交 8f3302f093ea876f4b70b9218a816e3d0231733b 中四项机器及验证器定义。固定 Formal Conjectures 声明只校对命题方向。Mathlib Tape 支持单带机配置。",
+    "domains": "语言类型为 Set (List Bool)，类类型为 Set (Set (List Bool))，验证关系是二进制列表对的集合。Option Bool 只用于验证器的标记输入字母表。",
+    "nonvacuity": "取只含空串的语言与它的补。两者可用确定机检查首段长度与空证书，且给予空串相反的成员资格。空语言与全语言也都在两个类中。",
+    "preparer": "site-publication-8e77623e3c4da92dd17ad597bd2a55932e59d17f",
+    "reviewer": "site-review-MBJzt9X1JoNHCLoz5X278si9-8J1ZKhVNSb6saZ_LA0",
+    "source_sha256": "a79b3dbb1eb4e93dcb5e76e782fdd6d86d3f27f6361969e6e87c5b9cf006a5a5",
+    "target_digest": "7eb19c50f699e9894802275d7c337952dd89d515402c2f90dfa6eee43a418c92"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Robert A. Reckhow",
+      "Sanjeev Arora",
+      "Boaz Barak"
+    ],
+    "locator": "Reckhow, thesis, §2.5, printed pp. 28–29 (PDF pp. 48–49). Arora and Barak, January 2007 web draft, §2.6.1, paragraph after Example 2.23, printed p. 57 (PDF p. 73).",
+    "path": "README.md",
+    "prior_credit": "Reckhow documents the closure question and expresses skepticism about closure. Arora and Barak record the conjectured inequality as a prevailing view. The first proposer and proposal year remain unverified. Cook and Reckhow established the proof-system equivalence. The direction follows the fixed Formal Conjectures statement. The deterministic machine and verifier definitions come from Lean4Human’s admitted P versus NP target.",
+    "revision": "8e77623e3c4da92dd17ad597bd2a55932e59d17f",
+    "sha256": "a79b3dbb1eb4e93dcb5e76e782fdd6d86d3f27f6361969e6e87c5b9cf006a5a5"
+  },
+  "source_digest": "a79b3dbb1eb4e93dcb5e76e782fdd6d86d3f27f6361969e6e87c5b9cf006a5a5",
+  "sources": {
+    "README.md": {
+      "sha256": "a79b3dbb1eb4e93dcb5e76e782fdd6d86d3f27f6361969e6e87c5b9cf006a5a5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Computability.TuringMachine.Tape\nimport Mathlib.Data.Set.Basic\n\n/-!\nThe deterministic Turing machine and NP verifier definitions are reused from the\nLean4Human P versus NP target L4H-20261212-163838-DACD-PolynomialTimeDecisionEqualsVerification,\nadmitted at revision 8f3302f093ea876f4b70b9218a816e3d0231733b.\n\nSanjeev Arora and Boaz Barak, Computational Complexity: A Modern Approach,\nJanuary 2007 web draft, §2.6.1, printed pp. 56–57, PDF pp. 72–73.\nThe direction matches ComplexityTheory.NP_ne_coNP by the Formal Conjectures Authors\nat 9bc65daced6ad17f08f3fada894af359ce75c38b.\n-/\n\n/-- One deterministic tape step. Accepting and rejecting configurations stay fixed. -/\ndef cookStep {symbolCount stateCount : ℕ} (accept reject : Fin stateCount)\n    (transition : Fin stateCount → Option (Fin symbolCount) →\n      Fin stateCount × Option (Fin symbolCount) × Turing.Dir)\n    (config : Fin stateCount × Turing.Tape (Option (Fin symbolCount))) :\n    Fin stateCount × Turing.Tape (Option (Fin symbolCount)) :=\n  if config.1 = accept ∨ config.1 = reject then\n    config\n  else\n    let (nextState, symbol, direction) := transition config.1 config.2.head\n    (nextState, Turing.Tape.move direction (Turing.Tape.write symbol config.2))\n\n/-- Cook's deterministic polynomial-time deciders with a single two-way tape. -/\ndef cookHasPolynomialTimeDecider {α : Type} (L : Set (List α)) : Prop :=\n  ∃ (symbolCount stateCount : ℕ) (encode : α → Fin symbolCount)\n    (start accept reject : Fin stateCount),\n    Function.Injective encode ∧ start ≠ accept ∧ start ≠ reject ∧ accept ≠ reject ∧\n      ∃ (transition : Fin stateCount → Option (Fin symbolCount) →\n          Fin stateCount × Option (Fin symbolCount) × Turing.Dir)\n        (k : ℕ),\n        ∀ input : List α,\n          let initial : Fin stateCount × Turing.Tape (Option (Fin symbolCount)) :=\n            (start, Turing.Tape.mk₁ (input.map fun symbol => some (encode symbol)))\n          let final :=\n            Nat.rec\n              (motive := fun _ => Fin stateCount × Turing.Tape (Option (Fin symbolCount)))\n              initial (fun _ config => cookStep accept reject transition config)\n              (input.length ^ k + k)\n          (final.1 = accept ∨ final.1 = reject) ∧ (final.1 = accept ↔ input ∈ L)\n\n/-- The checking language contains exactly the marked encodings of pairs in the relation. -/\ndef cookCheckingLanguage (R : Set (List Bool × List Bool)) :\n    Set (List (Option Bool)) :=\n  {s | ∃ input certificate : List Bool,\n    s = input.map some ++ [none] ++ certificate.map some ∧ (input, certificate) ∈ R}\n\n/-- Binary languages with a deterministic polynomial-time checking relation\nand polynomially bounded binary certificates. -/\ndef cookNP : Set (Set (List Bool)) :=\n  {L | ∃ (R : Set (List Bool × List Bool)) (k : ℕ),\n    cookHasPolynomialTimeDecider (cookCheckingLanguage R) ∧\n      ∀ input : List Bool, input ∈ L ↔\n        ∃ certificate : List Bool, certificate.length ≤ input.length ^ k ∧\n          (input, certificate) ∈ R}\n\n/-- Binary languages whose complements are in Cook's verifier class. -/\ndef cookCoNP : Set (Set (List Bool)) :=\n  {L | Lᶜ ∈ cookNP}\n\n/-- The conjectured separation of NP and coNP. -/\ndef wishpool_target_prop : Prop :=\n  cookNP ≠ cookCoNP\n",
+    "state": "preparing",
+    "target_digest": "7eb19c50f699e9894802275d7c337952dd89d515402c2f90dfa6eee43a418c92"
+  },
+  "target_id": "proposition"
+}
